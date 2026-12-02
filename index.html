@@ -314,11 +314,13 @@
     <!-- PESTAÑA 3: CUENTAS Y WHATSAPP                                       -->
     <!-- =================================================================== -->
     <main id="tab-cuentas" class="hidden space-y-4">
-      <!-- Transferencias simplificadas -->
-      <section class="ios-card p-4">
-        <h2 class="font-bold text-base text-gray-900 mb-1">¿Quién le transfiere a quién?</h2>
-        <p class="text-xs text-gray-500 mb-3">Cálculo simplificado para saldar todas las cuentas</p>
-        <div id="settlementsContainer" class="space-y-2"></div>
+      <!-- Resumen por persona para transferir individualmente -->
+      <section class="space-y-2.5">
+        <div class="px-1">
+          <h2 class="font-bold text-base text-gray-900">Resumen por persona (para transferir)</h2>
+          <p class="text-xs text-gray-500">Total a transferir por integrante (con cruces aplicados) y envío directo por WhatsApp</p>
+        </div>
+        <div id="personTransfersContainer" class="space-y-3"></div>
       </section>
 
       <!-- Balance individual por persona -->
@@ -327,13 +329,13 @@
         <div id="individualBalancesContainer" class="divide-y divide-gray-100"></div>
       </section>
 
-      <!-- Vista previa del mensaje de WhatsApp + Botones de envío -->
+      <!-- Vista previa del mensaje general para el grupo + Botones de envío -->
       <section class="ios-card p-4">
         <div class="flex items-center justify-between mb-2">
-          <h2 class="font-bold text-base text-gray-900">Vista previa para WhatsApp</h2>
+          <h2 class="font-bold text-base text-gray-900">Resumen general para el grupo</h2>
           <span class="text-[11px] font-semibold text-green-700 bg-green-100 px-2 py-0.5 rounded-full">En vivo</span>
         </div>
-        <p class="text-xs text-gray-500 mb-2.5">Revisa el resumen exacto antes de mandarlo al grupo:</p>
+        <p class="text-xs text-gray-500 mb-2.5">Revisa el resumen completo agrupado por persona antes de mandarlo al grupo:</p>
 
         <div id="whatsappPreviewBox" class="whatsapp-preview p-3.5 rounded-xl text-xs leading-relaxed mb-3.5 select-all"></div>
 
@@ -346,7 +348,7 @@
             <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24">
               <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/>
             </svg>
-            <span>Enviar por WhatsApp</span>
+            <span>Enviar todo por WhatsApp</span>
           </button>
 
           <button
@@ -358,7 +360,7 @@
             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
             </svg>
-            <span id="copyBtnText">Copiar resumen</span>
+            <span id="copyBtnText">Copiar</span>
           </button>
         </div>
       </section>
@@ -369,42 +371,42 @@
   <!-- =================================================================== -->
   <!-- NAVEGACIÓN INFERIOR FIJA TIPO APP MÓVIL                             -->
   <!-- =================================================================== -->
-  <nav class="tab-bar fixed bottom-0 inset-x-0 z-40">
+  <nav id="bottomTabBar" class="tab-bar fixed bottom-0 inset-x-0 z-40">
     <div class="max-w-[480px] mx-auto grid grid-cols-3 h-16">
       <button
         type="button"
-        onclick="switchTab('gastos')"
+        data-tab-target="gastos"
         id="nav-gastos"
-        class="flex flex-col items-center justify-center gap-1 text-[#007AFF] font-semibold transition"
+        class="nav-tab-btn flex flex-col items-center justify-center gap-1 text-[#007AFF] font-semibold transition cursor-pointer select-none"
       >
-        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <svg class="w-6 h-6 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01" />
         </svg>
-        <span class="text-[11px]">Gastos</span>
+        <span class="text-[11px] pointer-events-none">Gastos</span>
       </button>
 
       <button
         type="button"
-        onclick="switchTab('personas')"
+        data-tab-target="personas"
         id="nav-personas"
-        class="flex flex-col items-center justify-center gap-1 text-gray-400 font-medium transition"
+        class="nav-tab-btn flex flex-col items-center justify-center gap-1 text-gray-400 font-medium transition cursor-pointer select-none"
       >
-        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <svg class="w-6 h-6 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
         </svg>
-        <span class="text-[11px]">Personas</span>
+        <span class="text-[11px] pointer-events-none">Personas</span>
       </button>
 
       <button
         type="button"
-        onclick="switchTab('cuentas')"
+        data-tab-target="cuentas"
         id="nav-cuentas"
-        class="flex flex-col items-center justify-center gap-1 text-gray-400 font-medium transition"
+        class="nav-tab-btn flex flex-col items-center justify-center gap-1 text-gray-400 font-medium transition cursor-pointer select-none"
       >
-        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <svg class="w-6 h-6 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
         </svg>
-        <span class="text-[11px]">Cuentas</span>
+        <span class="text-[11px] pointer-events-none">Cuentas</span>
       </button>
     </div>
   </nav>
@@ -425,9 +427,9 @@
 
   <script>
     // =========================================================================
-    // ESTADO Y PERSISTENCIA (localStorage)
+    // ESTADO INICIAL Y PERSISTENCIA EN LOCALSTORAGE (VERSIÓN LIMPIA v3)
     // =========================================================================
-    const STORAGE_KEY = 'guanajuato_trip_splitter_v2';
+    const STORAGE_KEY = 'guanajuato_trip_splitter_v3';
 
     const DEFAULT_STATE = {
       tripTitle: 'Viaje a Guanajuato',
@@ -439,7 +441,7 @@
       expenses: [
         {
           id: 'e1',
-          concept: 'Gasolina (viaje redondo)',
+          concept: 'Gasolina (ida y vuelta)',
           amount: 600,
           category: 'Gasolina',
           payerId: 'p1',
@@ -447,7 +449,7 @@
         },
         {
           id: 'e2',
-          concept: 'Casetas ida y vuelta (45D)',
+          concept: 'Casetas (ida y vuelta)',
           amount: 792,
           category: 'Casetas',
           payerId: 'p1',
@@ -510,6 +512,7 @@
     let toastTimeout;
     function showToast(message) {
       const toast = document.getElementById('toast');
+      if (!toast) return;
       toast.textContent = message;
       toast.classList.remove('hidden');
       clearTimeout(toastTimeout);
@@ -545,13 +548,17 @@
     }
 
     // =========================================================================
-    // NAVEGACIÓN ENTRE PESTAÑAS
+    // NAVEGACIÓN ENTRE PESTAÑAS (CLICK + TOUCHSTART DELEGADO)
     // =========================================================================
     function switchTab(tabName) {
+      if (!tabName) return;
       activeTab = tabName;
+
       ['gastos', 'personas', 'cuentas'].forEach(tab => {
         const section = document.getElementById(`tab-${tab}`);
         const navBtn = document.getElementById(`nav-${tab}`);
+        if (!section || !navBtn) return;
+
         if (tab === tabName) {
           section.classList.remove('hidden');
           navBtn.classList.remove('text-gray-400', 'font-medium');
@@ -565,11 +572,41 @@
 
       if (tabName === 'cuentas') {
         renderAccountsTab();
+      } else if (tabName === 'personas') {
+        renderPeopleList();
+      } else if (tabName === 'gastos') {
+        renderExpenseFormControls();
+        renderExpensesList();
       }
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Delegación táctil y de clic confiable en la barra inferior
+    function initBottomNavigation() {
+      const tabBar = document.getElementById('bottomTabBar');
+      if (!tabBar) return;
+
+      let lastTouchTime = 0;
+
+      tabBar.addEventListener('touchstart', e => {
+        const btn = e.target.closest('[data-tab-target]');
+        if (!btn) return;
+        lastTouchTime = Date.now();
+        e.preventDefault();
+        switchTab(btn.getAttribute('data-tab-target'));
+      }, { passive: false });
+
+      tabBar.addEventListener('click', e => {
+        if (Date.now() - lastTouchTime < 400) return;
+        const btn = e.target.closest('[data-tab-target]');
+        if (!btn) return;
+        switchTab(btn.getAttribute('data-tab-target'));
+      });
     }
 
     // =========================================================================
-    // CÁLCULO DE BALANCES Y SIMPLIFICACIÓN DE DEUDAS
+    // CÁLCULO DIRECTO GASTO POR GASTO CON CRUCE ENTRE PARES
     // =========================================================================
     function calculateBalances() {
       const total = state.expenses.reduce((sum, exp) => sum + Number(exp.amount || 0), 0);
@@ -585,17 +622,32 @@
         };
       });
 
+      // Matriz de deudas dirigidas: rawDebts[deudorId][acreedorId] = [{ concept, amount }]
+      const rawDebts = {};
+      state.people.forEach(p1 => {
+        rawDebts[p1.id] = {};
+        state.people.forEach(p2 => {
+          rawDebts[p1.id][p2.id] = [];
+        });
+      });
+
       state.expenses.forEach(exp => {
         const amount = Number(exp.amount || 0);
         if (balancesMap[exp.payerId]) {
           balancesMap[exp.payerId].paid += amount;
         }
 
-        const validParticipants = exp.splitWith.filter(pid => balancesMap[pid]);
+        const validParticipants = (exp.splitWith || []).filter(pid => balancesMap[pid]);
         if (validParticipants.length > 0) {
           const sharePerPerson = amount / validParticipants.length;
           validParticipants.forEach(pid => {
             balancesMap[pid].share += sharePerPerson;
+            if (pid !== exp.payerId && rawDebts[pid] && rawDebts[pid][exp.payerId]) {
+              rawDebts[pid][exp.payerId].push({
+                concept: exp.concept,
+                amount: sharePerPerson
+              });
+            }
           });
         }
       });
@@ -605,55 +657,85 @@
         return b;
       });
 
-      // Algoritmo greedy para minimizar número de transferencias
-      const debtors = list
-        .filter(b => b.net < -0.01)
-        .map(b => ({ id: b.id, name: b.name, amount: Math.abs(b.net) }))
-        .sort((a, b) => b.amount - a.amount);
-
-      const creditors = list
-        .filter(b => b.net > 0.01)
-        .map(b => ({ id: b.id, name: b.name, amount: b.net }))
-        .sort((a, b) => b.amount - a.amount);
-
+      // Cruce directo entre cada par (i, j): si A debe a B y B debe a A, se restan
       const settlements = [];
-      let i = 0;
-      let j = 0;
+      for (let i = 0; i < state.people.length; i++) {
+        for (let j = i + 1; j < state.people.length; j++) {
+          const pA = state.people[i];
+          const pB = state.people[j];
 
-      while (i < debtors.length && j < creditors.length) {
-        const debtor = debtors[i];
-        const creditor = creditors[j];
-        const transferAmount = Math.min(debtor.amount, creditor.amount);
+          const listAtoB = rawDebts[pA.id][pB.id] || [];
+          const listBtoA = rawDebts[pB.id][pA.id] || [];
 
-        if (transferAmount >= 0.01) {
-          settlements.push({
-            fromName: debtor.name,
-            toName: creditor.name,
-            amount: Math.round(transferAmount * 100) / 100
-          });
+          const sumAtoB = listAtoB.reduce((acc, item) => acc + item.amount, 0);
+          const sumBtoA = listBtoA.reduce((acc, item) => acc + item.amount, 0);
+          const diff = Math.round((sumAtoB - sumBtoA) * 100) / 100;
+
+          if (diff >= 0.01) {
+            const breakdown = [
+              ...listAtoB.map(x => `+ ${formatMoney(x.amount)} por ${x.concept}`),
+              ...listBtoA.map(x => `- ${formatMoney(x.amount)} por ${x.concept}`)
+            ];
+            settlements.push({
+              fromId: pA.id,
+              fromName: pA.name,
+              toId: pB.id,
+              toName: pB.name,
+              amount: diff,
+              hasCross: listBtoA.length > 0,
+              breakdown
+            });
+          } else if (diff <= -0.01) {
+            const breakdown = [
+              ...listBtoA.map(x => `+ ${formatMoney(x.amount)} por ${x.concept}`),
+              ...listAtoB.map(x => `- ${formatMoney(x.amount)} por ${x.concept}`)
+            ];
+            settlements.push({
+              fromId: pB.id,
+              fromName: pB.name,
+              toId: pA.id,
+              toName: pA.name,
+              amount: Math.abs(diff),
+              hasCross: listAtoB.length > 0,
+              breakdown
+            });
+          }
         }
-
-        debtor.amount = Math.round((debtor.amount - transferAmount) * 100) / 100;
-        creditor.amount = Math.round((creditor.amount - transferAmount) * 100) / 100;
-
-        if (debtor.amount < 0.01) i++;
-        if (creditor.amount < 0.01) j++;
       }
 
-      return { total, balances: list, settlements };
+      // Agrupar transferencias salientes y entrantes por cada persona
+      const personSummaries = state.people.map(person => {
+        const balance = balancesMap[person.id];
+        const outgoing = settlements.filter(s => s.fromId === person.id);
+        const incoming = settlements.filter(s => s.toId === person.id);
+        const totalToTransfer = Math.round(outgoing.reduce((acc, s) => acc + s.amount, 0) * 100) / 100;
+        const totalToReceive = Math.round(incoming.reduce((acc, s) => acc + s.amount, 0) * 100) / 100;
+
+        return {
+          id: person.id,
+          name: person.name,
+          paid: balance.paid,
+          share: balance.share,
+          net: balance.net,
+          outgoing,
+          incoming,
+          totalToTransfer,
+          totalToReceive
+        };
+      });
+
+      return { total, balances: list, settlements, personSummaries };
     }
 
     // =========================================================================
     // RENDERIZADO GENERAL
     // =========================================================================
     function renderAll() {
-      // Título
       const titleInput = document.getElementById('tripTitleInput');
-      if (document.activeElement !== titleInput) {
+      if (titleInput && document.activeElement !== titleInput) {
         titleInput.value = state.tripTitle;
       }
 
-      // Métricas de cabecera
       const { total } = calculateBalances();
       const count = state.people.length || 1;
       document.getElementById('headerTotal').textContent = formatMoney(total);
@@ -677,7 +759,6 @@
         payerSelect.value = currentPayer;
       }
 
-      // Mantener estado actual de checkboxes si ya existen, o marcar todos por defecto
       const container = document.getElementById('splitCheckboxesContainer');
       const existingChecks = {};
       container.querySelectorAll('input[type="checkbox"]').forEach(cb => {
@@ -726,7 +807,7 @@
         .map(exp => {
           const icon = CATEGORY_ICONS[exp.category] || '🧾';
           const payerName = peopleMap[exp.payerId] || 'Desconocido';
-          const splitNames = exp.splitWith
+          const splitNames = (exp.splitWith || [])
             .map(id => peopleMap[id])
             .filter(Boolean);
 
@@ -810,32 +891,105 @@
     }
 
     function renderAccountsTab() {
-      const { balances, settlements } = calculateBalances();
+      const { balances, personSummaries } = calculateBalances();
 
-      // 1. Transferencias simplificadas
-      const settlementsContainer = document.getElementById('settlementsContainer');
-      if (settlements.length === 0) {
-        settlementsContainer.innerHTML = `
-          <div class="bg-[#F2F2F7] rounded-xl p-3.5 text-center">
-            <p class="text-xs font-semibold text-gray-600">✅ ¡Todo está saldado! Nadie le debe a nadie.</p>
-          </div>
-        `;
-      } else {
-        settlementsContainer.innerHTML = settlements
-          .map(s => `
-            <div class="bg-blue-50/70 border border-blue-100 rounded-xl p-3 flex items-center justify-between gap-2">
-              <div class="text-xs sm:text-sm text-gray-800">
-                <span class="font-bold text-gray-900">${escapeHtml(s.fromName)}</span>
-                <span class="text-gray-500 mx-1">transfiere a</span>
-                <span class="font-bold text-gray-900">${escapeHtml(s.toName)}</span>
+      // 1. Tarjetas individuales: Resumen por persona (para transferir)
+      const personTransfersContainer = document.getElementById('personTransfersContainer');
+      personTransfersContainer.innerHTML = personSummaries
+        .map(ps => {
+          const initial = (ps.name.trim()[0] || '?').toUpperCase();
+          const hasOutgoing = ps.outgoing.length > 0 && ps.totalToTransfer >= 0.01;
+          const hasIncoming = ps.incoming.length > 0 && ps.totalToReceive >= 0.01;
+
+          let headerBadgeHtml = '';
+          let bodyHtml = '';
+
+          if (hasOutgoing) {
+            headerBadgeHtml = `
+              <div class="text-right">
+                <p class="text-[10px] font-bold uppercase tracking-wider text-gray-400">Total a transferir</p>
+                <p class="text-lg font-extrabold text-[#007AFF]">${formatMoney(ps.totalToTransfer)}</p>
               </div>
-              <span class="font-extrabold text-sm text-[#007AFF] bg-white px-2.5 py-1 rounded-lg shadow-2xs shrink-0">
-                ${formatMoney(s.amount)}
+            `;
+
+            bodyHtml = `
+              <div class="space-y-2 mt-3 pt-3 border-t border-gray-100">
+                ${ps.outgoing
+                  .map(s => `
+                    <div class="bg-[#F2F2F7] rounded-xl p-2.5">
+                      <div class="flex items-center justify-between gap-2">
+                        <p class="text-xs sm:text-sm text-gray-800">
+                          <span class="text-[#007AFF] font-bold">→</span> Transfiere <span class="font-extrabold text-gray-900">${formatMoney(s.amount)}</span> a <span class="font-bold text-gray-900">${escapeHtml(s.toName)}</span>
+                        </p>
+                        ${s.hasCross ? '<span class="text-[10px] font-semibold text-amber-700 bg-amber-100 px-2 py-0.5 rounded-full shrink-0">Con cruce</span>' : ''}
+                      </div>
+                      <p class="text-[11px] text-gray-500 mt-1 leading-snug">
+                        ${s.breakdown.map(b => escapeHtml(b)).join(' · ')}
+                      </p>
+                    </div>
+                  `)
+                  .join('')}
+              </div>
+            `;
+          } else {
+            headerBadgeHtml = `
+              <span class="text-xs font-bold text-green-700 bg-green-100 px-3 py-1 rounded-full">
+                No transfiere nada
               </span>
+            `;
+
+            if (hasIncoming) {
+              const incomingList = ps.incoming
+                .map(s => `${formatMoney(s.amount)} de ${escapeHtml(s.fromName)}`)
+                .join(', ');
+              bodyHtml = `
+                <div class="mt-3 pt-3 border-t border-gray-100 bg-green-50/70 border border-green-100 rounded-xl p-2.5">
+                  <p class="text-xs font-bold text-green-800">
+                    Recibe ${formatMoney(ps.totalToReceive)} en total:
+                  </p>
+                  <p class="text-xs text-green-700 mt-0.5">${incomingList}</p>
+                </div>
+              `;
+            } else {
+              bodyHtml = `
+                <div class="mt-3 pt-2.5 border-t border-gray-100">
+                  <p class="text-xs text-gray-500">Está completamente al corriente ($0.00 pendiente).</p>
+                </div>
+              `;
+            }
+          }
+
+          return `
+            <div class="ios-card p-4">
+              <div class="flex items-center justify-between gap-2.5">
+                <div class="flex items-center gap-2.5 min-w-0">
+                  <div class="w-9 h-9 rounded-full bg-blue-100 text-[#007AFF] font-extrabold text-sm flex items-center justify-center shrink-0">
+                    ${escapeHtml(initial)}
+                  </div>
+                  <div class="min-w-0">
+                    <p class="font-extrabold text-base text-gray-900 truncate">${escapeHtml(ps.name)}</p>
+                    <p class="text-[11px] text-gray-500">Pagó ${formatMoney(ps.paid)} · Le toca ${formatMoney(ps.share)}</p>
+                  </div>
+                </div>
+                ${headerBadgeHtml}
+              </div>
+
+              ${bodyHtml}
+
+              <button
+                type="button"
+                onclick="sendPersonWhatsApp('${ps.id}')"
+                class="mt-3 w-full bg-[#25D366] hover:bg-[#20bd5a] active:scale-[0.99] text-white font-bold text-xs py-2.5 px-3 rounded-xl shadow-2xs transition flex items-center justify-center gap-1.5"
+              >
+                <svg class="w-4 h-4 fill-current shrink-0" viewBox="0 0 24 24">
+                  <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/>
+                </svg>
+                <span>Enviar cuenta a ${escapeHtml(ps.name)}</span>
+              </button>
             </div>
-          `)
-          .join('');
-      }
+          `;
+        })
+        .join('');
 
       // 2. Balance individual
       const balancesContainer = document.getElementById('individualBalancesContainer');
@@ -868,25 +1022,32 @@
         })
         .join('');
 
-      // 3. Vista previa en vivo del mensaje de WhatsApp
+      // 3. Vista previa en vivo del mensaje general de WhatsApp
       document.getElementById('whatsappPreviewBox').textContent = generateWhatsAppMessage();
     }
 
     // =========================================================================
     // ACCIONES DE GASTOS
     // =========================================================================
-    function handleSaveExpense(e) {
-      e.preventDefault();
+    function handleSaveExpense(event) {
+      event.preventDefault();
+
       const concept = document.getElementById('expenseConcept').value.trim();
       const amount = parseFloat(document.getElementById('expenseAmount').value);
       const category = document.getElementById('expenseCategory').value;
       const payerId = document.getElementById('expensePayer').value;
-      const splitWith = Array.from(
-        document.querySelectorAll('input[name="splitPerson"]:checked')
-      ).map(cb => cb.value);
 
-      if (!concept || isNaN(amount) || amount <= 0) {
-        showToast('Ingresa un concepto y monto válido');
+      const splitWith = Array.from(document.querySelectorAll('input[name="splitPerson"]:checked')).map(
+        cb => cb.value
+      );
+
+      if (!concept) {
+        showToast('Escribe un concepto para el gasto');
+        return;
+      }
+
+      if (isNaN(amount) || amount <= 0) {
+        showToast('Ingresa un monto mayor a $0.00');
         return;
       }
 
@@ -915,7 +1076,6 @@
         });
         document.getElementById('expenseConcept').value = '';
         document.getElementById('expenseAmount').value = '';
-        // Marcar todos por defecto para el siguiente gasto
         document.querySelectorAll('input[name="splitPerson"]').forEach(cb => (cb.checked = true));
         showToast('Gasto guardado');
       }
@@ -935,7 +1095,7 @@
       document.getElementById('expensePayer').value = exp.payerId;
 
       document.querySelectorAll('input[name="splitPerson"]').forEach(cb => {
-        cb.checked = exp.splitWith.includes(cb.value);
+        cb.checked = (exp.splitWith || []).includes(cb.value);
       });
 
       document.getElementById('formTitle').textContent = 'Editando gasto';
@@ -1003,7 +1163,6 @@
       saveState();
       renderAll();
 
-      // Marcar automáticamente al nuevo participante en las casillas de gasto
       const newCheckbox = document.querySelector(`input[name="splitPerson"][value="${newPerson.id}"]`);
       if (newCheckbox) newCheckbox.checked = true;
 
@@ -1067,7 +1226,6 @@
       const person = state.people.find(p => p.id === personId);
       if (!person) return;
 
-      // 1. Validar si ya pagó algún gasto
       const paidExpenses = state.expenses.filter(exp => exp.payerId === personId);
       if (paidExpenses.length > 0) {
         showModal({
@@ -1078,8 +1236,7 @@
         return;
       }
 
-      // 2. Validar si está incluido en gastos compartidos
-      const sharedExpenses = state.expenses.filter(exp => exp.splitWith.includes(personId));
+      const sharedExpenses = state.expenses.filter(exp => (exp.splitWith || []).includes(personId));
       const msg =
         sharedExpenses.length > 0
           ? `${person.name} está incluido en ${sharedExpenses.length} gasto(s) compartido(s). Si lo eliminas, esos gastos se dividirán entre los demás integrantes. ¿Continuar?`
@@ -1096,7 +1253,7 @@
             onClick: () => {
               state.people = state.people.filter(p => p.id !== personId);
               state.expenses.forEach(exp => {
-                exp.splitWith = exp.splitWith.filter(id => id !== personId);
+                exp.splitWith = (exp.splitWith || []).filter(id => id !== personId);
               });
               saveState();
               renderAll();
@@ -1108,10 +1265,43 @@
     }
 
     // =========================================================================
-    // MENSAJE WHATSAPP, COMPARTIR Y COPIAR
+    // MENSAJE WHATSAPP (GRUPAL E INDIVIDUAL), COMPARTIR Y COPIAR
     // =========================================================================
+    function generatePersonWhatsAppMessage(personId) {
+      const { total, personSummaries } = calculateBalances();
+      const ps = personSummaries.find(p => p.id === personId);
+      if (!ps) return '';
+
+      let lines = [];
+      lines.push(`👋 Hola *${ps.name}*, aquí está tu resumen del *${state.tripTitle}*:`);
+      lines.push(`💰 *Total del viaje:* ${formatMoney(total)} MXN`);
+      lines.push(`🧾 *Pagaste:* ${formatMoney(ps.paid)} | *Tu parte:* ${formatMoney(ps.share)}`);
+      lines.push('');
+
+      if (ps.outgoing.length > 0 && ps.totalToTransfer >= 0.01) {
+        lines.push(`💸 *TOTAL A TRANSFERIR: ${formatMoney(ps.totalToTransfer)} MXN*`);
+        lines.push('');
+        lines.push(`📌 *Detalle de transferencias:*`);
+        ps.outgoing.forEach(s => {
+          lines.push(`👉 Transfiere *${formatMoney(s.amount)}* a *${s.toName}*`);
+          lines.push(`   _(${s.breakdown.join(', ')})_`);
+        });
+      } else {
+        lines.push(`✅ *No tienes que transferir nada.*`);
+        if (ps.incoming.length > 0 && ps.totalToReceive >= 0.01) {
+          lines.push('');
+          lines.push(`💵 *Recibes en total: ${formatMoney(ps.totalToReceive)} MXN*`);
+          ps.incoming.forEach(s => {
+            lines.push(`• *${formatMoney(s.amount)}* de ${s.fromName} _(${s.breakdown.join(', ')})_`);
+          });
+        }
+      }
+
+      return lines.join('\n');
+    }
+
     function generateWhatsAppMessage() {
-      const { total, balances, settlements } = calculateBalances();
+      const { total, personSummaries } = calculateBalances();
       const peopleMap = Object.fromEntries(state.people.map(p => [p.id, p.name]));
 
       let lines = [];
@@ -1130,26 +1320,20 @@
       }
       lines.push('');
 
-      lines.push('📊 *Resumen por persona:*');
-      balances.forEach(b => {
-        const status =
-          b.net > 0.01
-            ? `le deben ${formatMoney(b.net)}`
-            : b.net < -0.01
-            ? `debe ${formatMoney(Math.abs(b.net))}`
-            : 'saldado';
-        lines.push(`• ${b.name}: pagó ${formatMoney(b.paid)} | toca ${formatMoney(b.share)} (${status})`);
+      lines.push('💸 *RESUMEN POR PERSONA (PARA TRANSFERIR):*');
+      personSummaries.forEach(ps => {
+        lines.push('');
+        if (ps.outgoing.length > 0 && ps.totalToTransfer >= 0.01) {
+          lines.push(`👤 *${ps.name}* → *Total a transferir: ${formatMoney(ps.totalToTransfer)}*`);
+          ps.outgoing.forEach(s => {
+            lines.push(`   • Transfiere *${formatMoney(s.amount)}* a *${s.toName}* _(${s.breakdown.join(', ')})_`);
+          });
+        } else if (ps.incoming.length > 0 && ps.totalToReceive >= 0.01) {
+          lines.push(`👤 *${ps.name}* → ✅ No transfiere nada (recibe *${formatMoney(ps.totalToReceive)}* en total)`);
+        } else {
+          lines.push(`👤 *${ps.name}* → ✅ Al corriente ($0.00)`);
+        }
       });
-      lines.push('');
-
-      lines.push('💸 *Transferencias para saldar:*');
-      if (settlements.length === 0) {
-        lines.push('✅ ¡Todo está saldado!');
-      } else {
-        settlements.forEach(s => {
-          lines.push(`👉 *${s.fromName}* transfiere *${formatMoney(s.amount)}* a *${s.toName}*`);
-        });
-      }
 
       return lines.join('\n');
     }
@@ -1180,26 +1364,22 @@
         btnText.textContent = '¡Copiado!';
         showToast('¡Copiado al portapapeles!');
         setTimeout(() => {
-          btnText.textContent = 'Copiar resumen';
+          btnText.textContent = 'Copiar';
         }, 2000);
       } else {
         showToast('Selecciona el cuadro verde para copiar');
       }
     }
 
-    async function sendViaWhatsApp() {
-      const text = generateWhatsAppMessage();
-      // 1. Respaldo automático al portapapeles siempre
+    async function dispatchWhatsAppText(text, successToastText) {
       copyTextFallback(text);
-
       const encoded = encodeURIComponent(text);
       const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
 
-      // 2. Si es móvil con soporte Web Share API o esquema whatsapp://
       if (isMobile) {
         try {
           window.location.href = `whatsapp://send?text=${encoded}`;
-          showToast('Abriendo WhatsApp (texto copiado por respaldo)');
+          showToast(successToastText);
           return;
         } catch (err) {
           if (navigator.share) {
@@ -1213,14 +1393,25 @@
         }
       }
 
-      // 3. Fallback para navegador de escritorio o vista previa (iframe)
-      const webUrl = `https://api.whatsapp.com/send?text=${encoded}`;
+      const webUrl = `https://wa.me/?text=${encoded}`;
       const win = window.open(webUrl, '_blank', 'noopener,noreferrer');
       if (!win) {
-        showToast('¡Resumen copiado! Pégalo en tu chat de WhatsApp');
+        showToast('¡Texto copiado! Pégalo en tu chat de WhatsApp');
       } else {
-        showToast('Abriendo WhatsApp Web (texto también copiado)');
+        showToast(successToastText);
       }
+    }
+
+    function sendPersonWhatsApp(personId) {
+      const person = state.people.find(p => p.id === personId);
+      const text = generatePersonWhatsAppMessage(personId);
+      if (!text) return;
+      dispatchWhatsAppText(text, `Abriendo WhatsApp para ${person ? person.name : 'participante'} (copiado)`);
+    }
+
+    function sendViaWhatsApp() {
+      const text = generateWhatsAppMessage();
+      dispatchWhatsAppText(text, 'Abriendo WhatsApp con resumen general (copiado)');
     }
 
     // =========================================================================
@@ -1255,8 +1446,17 @@
       });
     }
 
-    // Inicializar aplicación al cargar
-    window.addEventListener('DOMContentLoaded', renderAll);
+    // Inicializar navegación y renderizado al cargar
+    function bootstrapApp() {
+      initBottomNavigation();
+      renderAll();
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', bootstrapApp);
+    } else {
+      bootstrapApp();
+    }
   </script>
 </body>
 </html>
